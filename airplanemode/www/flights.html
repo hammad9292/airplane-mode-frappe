@@ -1,0 +1,54 @@
+{% set flights = frappe.get_all('Airplane Flight',
+    filters={'is_published': 1},
+    fields=['name', 'source_airport_code', 'destination_airport_code',
+            'date_of_departure', 'time_of_departure', 'duration', 'route'],
+    order_by='date_of_departure desc, time_of_departure desc',
+    limit_page_length=100) %}
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Flights</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 1100px; }
+    th, td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #eee; text-align: left; }
+    th { color: #333; font-weight: 600; }
+    a.button { background:#017bff;color:#fff;padding:0.35rem 0.6rem;border-radius:6px;text-decoration:none;font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Flights</h1>
+
+  {% if not flights %}
+    <p>No published flights found.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Destination</th>
+          <th>Date & Time</th>
+          <th>Duration</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in flights %}
+        <tr>
+          <td>{{ f.source_airport_code or '-' }}</td>
+          <td>{{ f.destination_airport_code or '-' }}</td>
+          <td>
+            {{ frappe.utils.format_date(f.date_of_departure) if f.date_of_departure else '' }}
+            {{ f.time_of_departure or '' }}
+          </td>
+          <td>{{ f.duration or '-' }}</td>
+          <td><a class="button" href="/flight?name={{ f.name | urlencode }}">View Flight</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</body>
+</html>

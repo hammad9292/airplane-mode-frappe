@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ shop.name if shop else "Shop Not Found" }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/airplanemode/css/shop_detail.css">
+</head>
+<body>
+    <div class="container">
+        {% if shop %}
+            <h1>{{ shop.name }}</h1>
+            <div class="shop-info">
+                <p><strong>Shop Number:</strong> {{ shop.shop_number }}</p>
+                <p><strong>Type:</strong> {{ shop.shop_type }}</p>
+                <p><strong>Area:</strong> {{ shop.area }} sq.m</p>
+            </div>
+            <a href="/shop-lead-form/new?shop={{ shop.name }}" class="button">Inquire / Lead Form</a>
+            <a href="/shops" class="back-link">← Back to Shop List</a>
+        {% else %}
+            <h1>Shop Not Found</h1>
+            <p>The shop you are trying to view does not exist.</p>
+            <a href="/shops" class="back-link">← Back to Shop List</a>
+        {% endif %}
+    </div>
+</body>
+</html>

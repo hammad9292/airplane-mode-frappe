@@ -1,0 +1,50 @@
+{# Try to get flight by name (primary key) passed as ?name=... #}
+{% set name = frappe.form_dict.get('name') %}
+{% set flight = None %}
+{% if name %}
+  {% set flight = frappe.get_doc('Airplane Flight', name) %}
+{% endif %}
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Flight Detail</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding: 1.5rem; }
+    .card { border-radius:8px; padding:1rem; border:1px solid #eee; max-width:900px; }
+    .meta { color:#666; font-size:0.95rem; }
+    .cta { margin-top:1rem; }
+    a.button { background:#0b6efd; color:#fff; padding:0.5rem 0.9rem; border-radius:8px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  {% if not flight %}
+    <h1>Flight not found</h1>
+    <p>Provide a flight name in the query string. Example: <code>/flight?name=EMIRATES-001</code></p>
+    <p><a href="/flights">Back to flights</a></p>
+  {% else %}
+    <h1>Flight: {{ flight.name }}</h1>
+    <div class="card">
+      <p><strong>Route:</strong> {{ flight.route or (flight.source_airport_code ~ ' → ' ~ flight.destination_airport_code) }}</p>
+
+      <p class="meta"><strong>Departure:</strong>
+        {{ frappe.utils.format_date(flight.date_of_departure) if flight.date_of_departure else '' }}
+        {{ flight.time_of_departure or '' }}
+      </p>
+
+      <p class="meta"><strong>Duration:</strong> {{ flight.duration or '—' }}</p>
+
+      <p class="meta"><strong>Price:</strong> {{ flight.price or '—' }}</p>
+
+      <div class="cta">
+        {% set web_form_route = '/form/book-flight-web-form' %}
+        {% set web_form_link = web_form_route ~ '?flight=' ~ (flight.name|urlencode) ~ '&price=' ~ (flight.price|string|urlencode) %}
+        <a class="button" href="{{ web_form_link }}">Book Flight</a>
+      </div>
+    </div>
+
+    <p><a href="/flights">Back to flights</a></p>
+  {% endif %}
+</body>
+</html>

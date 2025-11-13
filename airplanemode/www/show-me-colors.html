@@ -1,0 +1,33 @@
+{% set color = (frappe.form_dict.get('color') or 'black') | string %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Show Me Colors</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding: 2rem; }
+    .swatch {
+      width: 60vw;
+      max-width: 600px;
+      height: 240px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .meta { font-size: 0.95rem; color: #444; }
+    .note { margin-top: 0.5rem; font-size: 0.85rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Show Me Colors</h1>
+
+  {# Use the provided color value directly in inline style. #}
+  <div class="swatch" style="background: {{ color }};"></div>
+
+  <div class="meta">Requested color: <strong>{{ color }}</strong></div>
+  <div class="note">
+    Tip: supply hex (e.g. <code>?color=#1e90ff</code>), CSS names (e.g. <code>?color=crimson</code>), or rgb(...) values.
+  </div>
+</body>
+</html>

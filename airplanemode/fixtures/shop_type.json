@@ -1,0 +1,26 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Shop Type",
+  "enabled": 1,
+  "modified": "2025-11-11 19:47:16.059819",
+  "name": "v480vojl54",
+  "shop_type_name": "Stall"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Shop Type",
+  "enabled": 1,
+  "modified": "2025-11-11 19:47:33.422547",
+  "name": "v9m39p6ueo",
+  "shop_type_name": "Walk-through"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Shop Type",
+  "enabled": 1,
+  "modified": "2025-11-11 19:47:57.025974",
+  "name": "vh2u0a341u",
+  "shop_type_name": "Normal"
+ }
+]
